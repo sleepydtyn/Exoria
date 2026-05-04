@@ -253,7 +253,7 @@ public final class MathVfx {
         for (int wave = 0; wave < 7; wave++) {
             double rad = 1.2 + wave * 1.15;
             Color col = Color.fromRGB(28 + wave * 6, 10 + wave * 3, 48 + wave * 10);
-            ringDust(world, center, col, 1.05f + wave * 0.03, 0.08 * wave, rad, 56 + wave * 8);
+            ringDust(world, center, col, 1.05f + wave * 0.03f, 0.08 * wave, rad, 56 + wave * 8);
         }
         fibonacciSphere(world, center.clone().add(0, 0.7, 0), Particle.DRAGON_BREATH, 3.4, 100);
         lissajousBurst(world, center.clone().add(0, 1.1, 0), Particle.SOUL_FIRE_FLAME, 3.0, 80);
