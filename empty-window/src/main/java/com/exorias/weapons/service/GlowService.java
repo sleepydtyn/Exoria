@@ -2,8 +2,8 @@ package com.exorias.weapons.service;
 
 import com.exorias.weapons.weapon.WeaponDefinition;
 import com.exorias.weapons.weapon.WeaponRegistry;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scoreboard.Scoreboard;
@@ -15,13 +15,13 @@ import java.util.UUID;
 public class GlowService {
     private final JavaPlugin plugin;
     private final WeaponRegistry weaponRegistry;
-    private final Map<String, ChatColor> colors = Map.of(
-            "warmace", ChatColor.WHITE,
-            "voidbreaker", ChatColor.DARK_PURPLE,
-            "darkborn_spear", ChatColor.BLACK,
-            "lightborn_spear", ChatColor.YELLOW,
-            "excalibur", ChatColor.AQUA,
-            "leviathans_blade", ChatColor.BLUE
+    private final Map<String, NamedTextColor> colors = Map.of(
+            "warmace", NamedTextColor.WHITE,
+            "voidbreaker", NamedTextColor.DARK_PURPLE,
+            "darkborn_spear", NamedTextColor.BLACK,
+            "lightborn_spear", NamedTextColor.YELLOW,
+            "excalibur", NamedTextColor.AQUA,
+            "leviathans_blade", NamedTextColor.BLUE
     );
 
     public GlowService(JavaPlugin plugin, WeaponRegistry weaponRegistry) {
@@ -44,7 +44,7 @@ public class GlowService {
                 if (team == null) {
                     team = board.registerNewTeam(teamName);
                 }
-                team.color(colors.getOrDefault(weaponId, ChatColor.WHITE));
+                team.color(colors.getOrDefault(weaponId, NamedTextColor.WHITE));
                 clearTeams(board, player);
                 team.addEntry(player.getName());
                 player.setGlowing(true);
