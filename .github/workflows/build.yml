@@ -21,12 +21,27 @@ jobs:
           java-version: "25"
           cache: maven
 
+      - name: Locate Maven project
+        shell: bash
+        run: |
+          POM_PATH="$(git ls-files | awk '/(^|\/)pom\.xml$/ { print; exit }')"
+          if [ -z "$POM_PATH" ]; then
+            echo "No pom.xml found in repository after checkout."
+            echo "Workspace: $GITHUB_WORKSPACE"
+            ls -la
+            exit 1
+          fi
+          MODULE_DIR="$(dirname "$POM_PATH")"
+          echo "POM_PATH=$POM_PATH" >> "$GITHUB_ENV"
+          echo "MODULE_DIR=$MODULE_DIR" >> "$GITHUB_ENV"
+          echo "Using POM: $POM_PATH"
+
       - name: Build with Maven
-        run: mvn -B -DskipTests package
+        run: mvn -B -DskipTests -f "${{ env.POM_PATH }}" package
 
       - name: Upload jar artifact
         uses: actions/upload-artifact@v4
         with:
           name: ExoriasWeapons-jar
-          path: target/*.jar
+          path: ${{ env.MODULE_DIR }}/target/*.jar
           if-no-files-found: error
