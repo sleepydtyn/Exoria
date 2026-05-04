@@ -37,7 +37,6 @@ import org.bukkit.util.Vector;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -394,11 +393,11 @@ public class AbilityListener implements Listener {
                 continue;
             }
             BoundingBox box = le.getBoundingBox();
-            Optional<Vector> traceHit = box.rayTrace(origin, d, maxDist);
-            if (traceHit.isEmpty()) {
+            RayTraceResult traceHit = box.rayTrace(origin, d, maxDist);
+            if (traceHit == null || traceHit.getHitPosition() == null) {
                 continue;
             }
-            double dist = origin.distance(traceHit.get());
+            double dist = origin.distance(traceHit.getHitPosition());
             if (dist < bestDist) {
                 bestDist = dist;
                 best = le;
