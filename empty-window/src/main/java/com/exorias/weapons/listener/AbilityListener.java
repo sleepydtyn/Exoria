@@ -365,7 +365,8 @@ public class AbilityListener implements Listener {
         Vector d = dir.clone().normalize();
         for (double dist = 0.25; dist <= max; dist += 0.25) {
             Location pt = eye.clone().add(d.clone().multiply(dist));
-            if (!pt.getBlock().getCollisionShape().isEmpty()) {
+            // Bukkit VoxelShape has no isEmpty() on all API levels; isPassable() matches “blocks the beam”.
+            if (!pt.getBlock().isPassable()) {
                 fallback = Math.max(0.5, dist - 0.25);
                 break;
             }
