@@ -586,7 +586,7 @@ public class AbilityListener implements Listener {
         MathVfx.ringDust(w, center, Color.fromRGB(10, 10, 10), 1.5f, 0.05, 3.0, 64);
         MathVfx.ringDust(w, center.clone().add(0, 0.3, 0), Color.fromRGB(30, 15, 50), 1.2f, 0.1, 2.5, 48);
         w.spawnParticle(Particle.SQUID_INK, center, 40, 1.5, 0.5, 1.5, 0.05);
-        w.playSound(center, Sound.ENTITY_WITHER_CHARGE, 0.8f, 0.5f);
+        w.playSound(center, Sound.ENTITY_WITHER_SPAWN, 0.8f, 0.5f);
 
         new BukkitRunnable() {
             @Override
@@ -776,8 +776,6 @@ public class AbilityListener implements Listener {
         p.playSound(p.getLocation(), Sound.ENTITY_RAVAGER_ROAR, 0.8f, 0.85f);
         p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_LAND, 0.5f, 0.6f);
     }
-
-    private final Map<UUID, Integer> worldsplitterEmpowered = new HashMap<>();
 
     private void ruinEdge(Player p) {
         if (!startCd(p, "worldsplitter_axe:a2", 26_000L)) return;
