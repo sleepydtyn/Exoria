@@ -715,7 +715,7 @@ public class AbilityListener implements Listener {
                 double dmg = 45.0;
                 // EXECUTE BONUS: +25 if target below 40% HP
                 if (ft instanceof Player tp) {
-                    double maxHp = tp.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
+                    double maxHp = tp.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
                     if (ft.getHealth() / maxHp < 0.4) dmg += 25.0;
                 } else {
                     if (ft.getHealth() / ft.getMaxHealth() < 0.4) dmg += 25.0;
